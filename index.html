@@ -1,11 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Un pequeño detalle para Nubi 💙</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -76,6 +80,7 @@ h1 {
   perspective: 1200px;
   overflow: hidden;
   z-index: 0;
+  pointer-events: none;
 }
 
 .page img {
@@ -164,31 +169,47 @@ button:disabled {
 }
 </style>
 </head>
+
 <body>
 
 <div class="stars"></div>
 
 <main class="book">
+
   <h1>Un pequeño detalle para ti 💙</h1>
-  <div class="subtitle">Seis pequeñas páginas, con mucho cariño.</div>
 
- <div class="page">
-  <img id="imageA" class="active"
-       src="152d05f4-2f3a-459c-a8cc-a53c9d6a2209.webp"
-       alt="Página para Nubi">
-
-  <img id="imageB" class="enter-right"
-       src="152d05f4-2f3a-459c-a8cc-a53c9d6a2209.webp"
-       alt="Página para Nubi">
-</div>
-
-  <div class="controls">
-    <button id="prev" onclick="changePage(-1)" disabled>← Anterior</button>
-    <span id="counter">1 de 6</span>
-    <button id="next" onclick="changePage(1)">Siguiente →</button>
+  <div class="subtitle">
+    Seis pequeñas páginas, con mucho cariño.
   </div>
 
-  <div class="note">Hecho con cariño 💙</div>
+  <div class="page">
+
+    <img id="imageA" class="active"
+         src="152d05f4-2f3a-459c-a8cc-a53c9d6a2209.webp"
+         alt="Página para Nubi">
+
+    <img id="imageB" class="enter-right"
+         src="152d05f4-2f3a-459c-a8cc-a53c9d6a2209.webp"
+         alt="Página para Nubi">
+
+  </div>
+
+  <div class="controls">
+    <button id="prev" onclick="changePage(-1)" disabled>
+      ← Anterior
+    </button>
+
+    <span id="counter">1 de 6</span>
+
+    <button id="next" onclick="changePage(1)">
+      Siguiente →
+    </button>
+  </div>
+
+  <div class="note">
+    Hecho con cariño 💙
+  </div>
+
 </main>
 
 <script>
@@ -214,6 +235,7 @@ function changePage(direction) {
   if (transitioning) return;
 
   const next = current + direction;
+
   if (next < 0 || next >= pages.length) return;
 
   transitioning = true;

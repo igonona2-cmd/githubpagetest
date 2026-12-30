@@ -54,38 +54,16 @@ h1 {
   margin-bottom: 22px;
 }
 
-.page {
-  min-height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: float 6s ease-in-out infinite;
+.page img.exit-left {
+  opacity: 0;
+  transform: translateX(-12%) scale(.92) rotateY(8deg);
+  z-index: 1;
 }
 
-.page img {
-  display: block;
-  width: 100%;
-  max-height: 72vh;
-  object-fit: contain;
-  border-radius: 12px;
-  box-shadow: 0 12px 45px #0008;
-  animation: appear .8s ease;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: scale(.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+.page img.exit-right {
+  opacity: 0;
+  transform: translateX(12%) scale(.92) rotateY(-8deg);
+  z-index: 1;
 }
 
 .stars {
@@ -142,8 +120,14 @@ button:disabled {
   <div class="subtitle">Seis pequeñas páginas, con mucho cariño.</div>
 
   <div class="page">
-    <img id="illustration" src="152d05f4-2f3a-459c-a8cc-a53c9d6a2209.webp" alt="Página 1 para Nubi">
-  </div>
+  <img id="imageA" class="active"
+       src="152d05f4-2f3a-459c-a8cc-a53c9d6a2209.webp"
+       alt="Página para Nubi">
+
+  <img id="imageB" class="enter-right"
+       src=""
+       alt="Página para Nubi">
+</div>
 
   <div class="controls">
     <button id="prev" onclick="changePage(-1)" disabled>← Anterior</button>
@@ -165,22 +149,55 @@ const pages = [
 ];
 
 let current = 0;
+let activeLayer = 0;
+let transitioning = false;
+
+const images = [
+  document.getElementById("imageA"),
+  document.getElementById("imageB")
+];
 
 function changePage(direction) {
-  current = Math.max(0, Math.min(5, current + direction));
+  if (transitioning) return;
 
-  const img = document.getElementById("illustration");
-  img.src = pages[current];
+  const next = current + direction;
+  if (next < 0 || next >= pages.length) return;
 
-  img.style.animation = "none";
-  void img.offsetWidth;
-  img.style.animation = "appear .5s ease";
+  transitioning = true;
+
+  const outgoing = images[activeLayer];
+  const incoming = images[1 - activeLayer];
+
+  incoming.src = pages[next];
+
+  incoming.className = direction === 1
+    ? "enter-right"
+    : "enter-left";
+
+  void incoming.offsetWidth;
+
+  incoming.className = "active";
+
+  outgoing.className = direction === 1
+    ? "exit-left"
+    : "exit-right";
+
+  current = next;
+  activeLayer = 1 - activeLayer;
 
   document.getElementById("counter").textContent =
     (current + 1) + " de 6";
 
   document.getElementById("prev").disabled = current === 0;
   document.getElementById("next").disabled = current === 5;
+
+  setTimeout(() => {
+    outgoing.className = direction === 1
+      ? "enter-right"
+      : "enter-left";
+
+    transitioning = false;
+  }, 900);
 }
 </script>
 

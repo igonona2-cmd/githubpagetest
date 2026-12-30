@@ -1,1 +1,167 @@
-<h1>Github pages test</h1> 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un pequeño detalle para Nubi 💙</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #25365c, #101629 65%, #090d19);
+  color: #fff;
+  font-family: Georgia, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 20%, white 90%, transparent),
+    radial-gradient(1px 1px at 70% 30%, white 90%, transparent),
+    radial-gradient(2px 2px at 85% 75%, white 90%, transparent),
+    radial-gradient(1px 1px at 35% 85%, white 90%, transparent),
+    radial-gradient(1px 1px at 55% 12%, white 90%, transparent);
+  background-size: 220px 220px;
+  opacity: .65;
+}
+
+.book {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 680px);
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(23px, 5vw, 34px);
+  font-weight: normal;
+  color: #dce9ff;
+  margin: 0 0 9px;
+}
+
+.subtitle {
+  color: #b7c8e9;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.page {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page img {
+  display: block;
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 12px 45px #0008;
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+button {
+  border: 1px solid #9bb7e6;
+  color: #e8f0ff;
+  background: #293d64;
+  padding: 11px 20px;
+  border-radius: 25px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+#counter {
+  color: #c8d7f2;
+  font-size: 14px;
+  min-width: 55px;
+}
+
+.note {
+  margin-top: 22px;
+  color: #9fb2d5;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<main class="book">
+  <h1>Un pequeño detalle para vos 💙</h1>
+  <div class="subtitle">Seis pequeñas páginas, con mucho cariño.</div>
+
+  <div class="page">
+    <img id="illustration" src="152d05f4-2f3a-459c-a8cc-a53c9d6a2209.webp" alt="Página 1 para Nubi">
+  </div>
+
+  <div class="controls">
+    <button id="prev" onclick="changePage(-1)" disabled>← Anterior</button>
+    <span id="counter">1 de 6</span>
+    <button id="next" onclick="changePage(1)">Siguiente →</button>
+  </div>
+
+  <div class="note">Hecho con cariño 💙</div>
+</main>
+
+<script>
+const pages = [
+  "152d05f4-2f3a-459c-a8cc-a53c9d6a2209.webp",
+  "62bb9def-bd66-4916-b609-3ddd34e1f7e1.webp",
+  "3.webp",
+  "4.webp",
+  "5.png",
+  "6.webp"
+];
+
+let current = 0;
+
+function changePage(direction) {
+  current = Math.max(0, Math.min(5, current + direction));
+
+  const img = document.getElementById("illustration");
+  img.src = pages[current];
+
+  img.style.animation = "none";
+  void img.offsetWidth;
+  img.style.animation = "appear .5s ease";
+
+  document.getElementById("counter").textContent =
+    (current + 1) + " de 6";
+
+  document.getElementById("prev").disabled = current === 0;
+  document.getElementById("next").disabled = current === 5;
+}
+</script>
+
+</body>
+</html>

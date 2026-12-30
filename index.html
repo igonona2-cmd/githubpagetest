@@ -54,6 +54,46 @@ h1 {
   margin-bottom: 22px;
 }
 
+.page {
+  min-height: 300px;
+  display: grid;
+  perspective: 1200px;
+  overflow: visible;
+}
+
+.page img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px #0008;
+  backface-visibility: hidden;
+  transition:
+    transform .85s cubic-bezier(.22,.61,.36,1),
+    opacity .85s ease,
+    filter .85s ease;
+}
+
+.page img.active {
+  opacity: 1;
+  transform: translateX(0) scale(1) rotateY(0);
+  z-index: 2;
+}
+
+.page img.enter-right {
+  opacity: 0;
+  transform: translateX(12%) scale(.92) rotateY(-8deg);
+  z-index: 3;
+}
+
+.page img.enter-left {
+  opacity: 0;
+  transform: translateX(-12%) scale(.92) rotateY(8deg);
+  z-index: 3;
+}
+
 .page img.exit-left {
   opacity: 0;
   transform: translateX(-12%) scale(.92) rotateY(8deg);
@@ -65,7 +105,6 @@ h1 {
   transform: translateX(12%) scale(.92) rotateY(-8deg);
   z-index: 1;
 }
-
 .stars {
   animation: twinkle 5s ease-in-out infinite alternate;
 }

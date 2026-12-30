@@ -68,10 +68,14 @@ h1 {
 }
 
 .page {
-  min-height: 300px;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
   display: grid;
   perspective: 1200px;
-  overflow: visible;
+  overflow: hidden;
+  z-index: 0;
 }
 
 .page img {

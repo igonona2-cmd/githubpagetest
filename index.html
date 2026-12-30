@@ -52,16 +52,20 @@ h1 {
   font-weight: normal;
   color: #dce9ff;
   margin: 0 0 9px;
-  animation: titleAppear 1.8s ease-out both;
-  text-shadow: 0 0 12px rgba(173, 205, 255, .25);
+  text-shadow: 0 0 14px rgba(173, 205, 255, .4);
+  animation: titleFloat 3s ease-in-out infinite;
 }
 
-@keyframes titleAppear {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-    text-shadow: 0 0 0 transparent;
+@keyframes titleFloat {
+  0%, 100% {
+    transform: translateY(0);
+    text-shadow: 0 0 10px rgba(173, 205, 255, .25);
   }
+  50% {
+    transform: translateY(-7px);
+    text-shadow: 0 0 20px rgba(173, 205, 255, .65);
+  }
+}
 
   to {
     opacity: 1;

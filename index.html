@@ -422,8 +422,6 @@ const envelopeScreen = document.getElementById("envelopeScreen");
 const book = document.getElementById("book");
 
 function openLetter() {
-  if (envelopeScreen.classList.contains("opening")) return;
-
   envelopeScreen.classList.add("opening");
   envelope.classList.add("open");
 
@@ -431,10 +429,9 @@ function openLetter() {
     envelopeScreen.classList.add("fade-out");
     book.classList.add("revealed");
   }, 1700);
-
 }
 
-openLetterButton.addEventListener("click", openLetter);
+openLetterButton.onclick = openLetter;
 
 
 /* NAVEGACIÓN DE LAS SEIS PÁGINAS */

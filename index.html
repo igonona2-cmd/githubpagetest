@@ -60,10 +60,43 @@ body {
 
 .envelope {
   position: relative;
-  width: min(310px, 82vw);
-  height: 200px;
-  perspective: 1000px;
+  width: min(380px, 90vw);
+  height: auto;
   filter: drop-shadow(0 15px 25px #0008);
+}
+
+.carta-imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  transition: transform 1s ease, opacity 1s ease;
+}
+
+.envelope.open .carta-imagen {
+  transform: scale(1.04);
+  opacity: .85;
+}
+  #openEnvelope {
+  border: 1px solid #9bb7e6;
+  color: #e8f0ff;
+  background: #293d64;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .3s, transform .3s;
+}
+
+#openEnvelope:hover {
+  background: #405b8b;
+  transform: translateY(-2px);
+}
+
+.envelope-screen.opening #openEnvelope {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .envelope-back {
@@ -152,14 +185,25 @@ body {
 /* PÁGINA PRINCIPAL */
 
 .book {
-  background-image: url("fondo.png");
-background-size: cover;
-background-position: center;
-background-repeat: no-repeat;
-border: 1px solid #7893bd;
-border-radius: 18px;
-}
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+  padding: 25px 15px;
 
+  opacity: 0;
+  transform: translateY(15px);
+  pointer-events: none;
+  transition: opacity 1s ease, transform 1s ease;
+
+  background-image: url("fondo.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid #7893bd;
+  border-radius: 18px;
+}
 .book.revealed {
   opacity: 1;
   transform: translateY(0);
@@ -289,29 +333,20 @@ h1 {
 
 <!-- SOBRE -->
 
-<div class="envelope" id="envelope">
-  <img src="carta.png" alt="Una carta especial para Nubi" class="carta-imagen">
-</div>
+<div class="envelope-screen" id="envelopeScreen">
 
   <div class="envelope" id="envelope">
-
-    <div class="envelope-back"></div>
-
-   <div class="letter">
-  <span>Tengo que decirte</span>
-  <span>algo... 💙</span>
-</div>
-
-    <div class="envelope-front"></div>
-    <div class="envelope-flap"></div>
-    <div class="wax-seal">💙</div>
-
+    <img src="carta.png"
+         alt="Una carta especial para Nubi"
+         class="carta-imagen">
   </div>
 
-  <p class="envelope-message">Tengo que decirte algo...</p>
+  <p class="envelope-message">
+    Tengo que decirte algo...
+  </p>
 
   <button type="button" id="openEnvelope">
-    Abrir mi carta
+    Abrir mi carta 💙
   </button>
 
 </div>

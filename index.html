@@ -461,7 +461,7 @@ const prevButton = document.getElementById("prev");
 const nextButton = document.getElementById("next");
 const counter = document.getElementById("counter");
 
-function changePage(direction) {
+async function changePage(direction) {
 if (transitioning) return;
 
   const next = current + direction;

@@ -35,7 +35,152 @@ body {
     radial-gradient(1px 1px at 55% 12%, white 90%, transparent);
   background-size: 220px 220px;
   opacity: .65;
+  z-index: 0;
 }
+
+/* SOBRE INICIAL */
+
+.envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at top, #25365c, #101629 65%, #090d19);
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.envelope-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope {
+  position: relative;
+  width: min(310px, 82vw);
+  height: 200px;
+  perspective: 1000px;
+  filter: drop-shadow(0 15px 25px #0008);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #263d68;
+  border: 1px solid #7893bd;
+  border-radius: 5px;
+  z-index: 1;
+}
+
+.letter {
+  position: absolute;
+  left: 8%;
+  width: 84%;
+  height: 175px;
+  top: 10px;
+  background: #e6eaf5;
+  color: #263858;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 19px;
+  text-align: center;
+  border-radius: 3px;
+  box-shadow: 0 3px 12px #0003;
+  z-index: 2;
+  transform: translateY(35px);
+  transition: transform 1.4s cubic-bezier(.2,.8,.2,1);
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: #34517f;
+  clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 5px;
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: #496795;
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform .9s ease;
+  z-index: 4;
+}
+
+.wax-seal {
+  position: absolute;
+  width: 43px;
+  height: 43px;
+  left: 50%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 30%, #a9c8ff, #5576ad 70%);
+  border: 2px solid #c5d8ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  z-index: 5;
+  box-shadow: 0 3px 10px #0005;
+  transition: opacity .4s ease, transform .5s ease;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.5);
+}
+
+.envelope.open .letter {
+  transform: translateY(-105px);
+}
+
+.envelope-message {
+  color: #dce9ff;
+  font-size: 19px;
+  margin: 35px 0 18px;
+  text-shadow: 0 0 12px #9bb7e6;
+  animation: titleFloat 3s ease-in-out infinite;
+}
+
+#openEnvelope {
+  border: 1px solid #9bb7e6;
+  color: #e8f0ff;
+  background: #293d64;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .3s, transform .3s;
+}
+
+#openEnvelope:hover {
+  background: #405b8b;
+  transform: translateY(-2px);
+}
+
+.envelope-screen.opening #openEnvelope {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* PÁGINA PRINCIPAL */
 
 .book {
   position: relative;
@@ -44,6 +189,16 @@ body {
   max-width: 760px;
   text-align: center;
   padding: 25px 15px;
+  opacity: 0;
+  transform: translateY(15px);
+  pointer-events: none;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.book.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 h1 {
@@ -133,7 +288,7 @@ h1 {
   margin-top: 22px;
 }
 
-button {
+.controls button {
   border: 1px solid #9bb7e6;
   color: #e8f0ff;
   background: #293d64;
@@ -143,7 +298,7 @@ button {
   cursor: pointer;
 }
 
-button:disabled {
+.controls button:disabled {
   opacity: .35;
   cursor: default;
 }
@@ -159,6 +314,7 @@ button:disabled {
   color: #9fb2d5;
   font-size: 13px;
 }
+
 </style>
 </head>
 
@@ -166,7 +322,36 @@ button:disabled {
 
 <div class="stars"></div>
 
-<main class="book">
+<!-- SOBRE -->
+
+<div class="envelope-screen" id="envelopeScreen">
+
+  <div class="envelope" id="envelope">
+
+    <div class="envelope-back"></div>
+
+    <div class="letter">
+      <span>Un pequeño detalle</span>
+      <span>para ti 💙</span>
+    </div>
+
+    <div class="envelope-front"></div>
+    <div class="envelope-flap"></div>
+    <div class="wax-seal">💙</div>
+
+  </div>
+
+  <p class="envelope-message">Tengo algo para vos...</p>
+
+  <button type="button" id="openEnvelope">
+    Abrir mi carta
+  </button>
+
+</div>
+
+<!-- LAS SEIS PÁGINAS -->
+
+<main class="book" id="book">
 
   <h1>Un pequeño detalle para ti 💙</h1>
 
@@ -207,6 +392,34 @@ button:disabled {
 </main>
 
 <script>
+
+/* APERTURA DEL SOBRE */
+
+const envelope = document.getElementById("envelope");
+const envelopeScreen = document.getElementById("envelopeScreen");
+const openEnvelope = document.getElementById("openEnvelope");
+const book = document.getElementById("book");
+
+function openLetter() {
+
+  if (envelopeScreen.classList.contains("opening")) return;
+
+  envelopeScreen.classList.add("opening");
+  envelope.classList.add("open");
+
+  setTimeout(() => {
+    envelopeScreen.classList.add("fade-out");
+    book.classList.add("revealed");
+  }, 1700);
+
+}
+
+openEnvelope.addEventListener("click", openLetter);
+envelope.addEventListener("click", openLetter);
+
+
+/* NAVEGACIÓN DE LAS SEIS PÁGINAS */
+
 const pages = [
   "152d05f4-2f3a-459c-a8cc-a53c9d6a2209.webp",
   "62bb9def-bd66-4916-b609-3ddd34e1f7e1.webp",
@@ -230,6 +443,7 @@ const nextButton = document.getElementById("next");
 const counter = document.getElementById("counter");
 
 function changePage(direction) {
+
   if (transitioning) return;
 
   const next = current + direction;
@@ -264,16 +478,20 @@ function changePage(direction) {
   nextButton.disabled = current === pages.length - 1;
 
   setTimeout(() => {
+
     outgoing.className = direction === 1
       ? "enter-right"
       : "enter-left";
 
     transitioning = false;
+
   }, 1000);
+
 }
 
 prevButton.addEventListener("click", () => changePage(-1));
 nextButton.addEventListener("click", () => changePage(1));
+
 </script>
 
 </body>

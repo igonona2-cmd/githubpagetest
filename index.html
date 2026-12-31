@@ -478,10 +478,12 @@ if (transitioning) return;
 
   try {
     await incoming.decode();
-  } catch (error) {
-    transitioning = false;
-    return;
-  }
+  catch (error) {
+  transitioning = false;
+  alert("No se pudo cargar la imagen: " + pages[next]);
+  console.error(error);
+  return;
+}
 
   void incoming.offsetWidth;
 

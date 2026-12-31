@@ -341,16 +341,6 @@ h1 {
          class="carta-imagen">
   </div>
 
-  <p class="envelope-message">
-    Tengo que decirte algo...
-  </p>
-
-  <button type="button" id="openEnvelope">
-    Abrir mi carta 💙
-  </button>
-
-</div>
-
 <!-- LAS SEIS PÁGINAS -->
 
 <main class="book" id="book">
@@ -399,7 +389,6 @@ h1 {
 
 const envelope = document.getElementById("envelope");
 const envelopeScreen = document.getElementById("envelopeScreen");
-const openEnvelope = document.getElementById("openEnvelope");
 const book = document.getElementById("book");
 
 function openLetter() {
@@ -416,7 +405,6 @@ function openLetter() {
 
 }
 
-openEnvelope.addEventListener("click", openLetter);
 envelope.addEventListener("click", openLetter);
 
 

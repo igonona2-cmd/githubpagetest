@@ -463,6 +463,8 @@ const counter = document.getElementById("counter");
 
 function changePage(direction) {
 
+ async function changePage(direction) {
+
   if (transitioning) return;
 
   const next = current + direction;
@@ -474,11 +476,18 @@ function changePage(direction) {
   const outgoing = images[activeLayer];
   const incoming = images[1 - activeLayer];
 
-  incoming.src = pages[next];
-
   incoming.className = direction === 1
     ? "enter-right"
     : "enter-left";
+
+  incoming.src = pages[next];
+
+  try {
+    await incoming.decode();
+  } catch (error) {
+    transitioning = false;
+    return;
+  }
 
   void incoming.offsetWidth;
 
@@ -505,6 +514,7 @@ function changePage(direction) {
     transitioning = false;
 
   }, 1000);
+}
 
 }
 

@@ -59,7 +59,7 @@ body {
 }
 
 .envelope {
-  cursor: pointer;
+  cursor: default;
   position: relative;
   width: min(380px, 90vw);
   height: auto;
@@ -73,10 +73,20 @@ body {
   border-radius: 12px;
   transition: transform 1s ease, opacity 1s ease;
 }
-
 .envelope.open .carta-imagen {
   transform: scale(1.04);
   opacity: .85;
+}
+  .open-letter-hotspot {
+  position: absolute;
+  left: 25%;
+  top: 70%;
+  width: 50%;
+  height: 13%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 5;
 }
   #openEnvelope {
   border: 1px solid #9bb7e6;
@@ -337,9 +347,18 @@ h1 {
 <div class="envelope-screen" id="envelopeScreen">
 
   <div class="envelope" id="envelope">
+
     <img src="carta.png"
          alt="Una carta especial para Nubi"
          class="carta-imagen">
+
+    <button
+      type="button"
+      id="openLetterButton"
+      class="open-letter-hotspot"
+      aria-label="Abrir mi carta">
+    </button>
+
   </div>
 
 </div>
@@ -390,11 +409,11 @@ h1 {
 /* APERTURA DEL SOBRE */
 
 const envelope = document.getElementById("envelope");
+const openLetterButton = document.getElementById("openLetterButton");
 const envelopeScreen = document.getElementById("envelopeScreen");
 const book = document.getElementById("book");
 
 function openLetter() {
-alert("El sobre funciona");
   if (envelopeScreen.classList.contains("opening")) return;
 
   envelopeScreen.classList.add("opening");
@@ -407,7 +426,7 @@ alert("El sobre funciona");
 
 }
 
-envelope.addEventListener("click", openLetter);
+openLetterButton.addEventListener("click", openLetter);
 
 
 /* NAVEGACIÓN DE LAS SEIS PÁGINAS */

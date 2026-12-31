@@ -459,7 +459,6 @@ const nextButton = document.getElementById("next");
 const counter = document.getElementById("counter");
 
 async function changePage(direction) {
-async function changePage(direction) {
 
   if (transitioning) return;
 
@@ -503,6 +502,14 @@ async function changePage(direction) {
   prevButton.disabled = current === 0;
   nextButton.disabled = current === pages.length - 1;
 
+  setTimeout(() => {
+    outgoing.className = direction === 1
+      ? "enter-right"
+      : "enter-left";
+
+    transitioning = false;
+  }, 1000);
+}
   setTimeout(() => {
     outgoing.className = direction === 1
       ? "enter-right"

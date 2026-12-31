@@ -510,28 +510,7 @@ async function changePage(direction) {
     transitioning = false;
   }, 1000);
 }
-  setTimeout(() => {
-    outgoing.className = direction === 1
-      ? "enter-right"
-      : "enter-left";
 
-    transitioning = false;
-  }, 1000);
-}
-
-  counter.textContent = (current + 1) + " de 6";
-
-  prevButton.disabled = current === 0;
-  nextButton.disabled = current === pages.length - 1;
-
-  setTimeout(() => {
-    outgoing.className = direction === 1
-      ? "enter-right"
-      : "enter-left";
-
-    transitioning = false;
-  }, 1000);
-}
 prevButton.addEventListener("click", () => changePage(-1));
 nextButton.addEventListener("click", () => changePage(1));
 
